@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Verdict colors -->
+    <color name="verdict_take">#4CAF50</color>          <!-- Green for TAKE -->
+    <color name="verdict_skip">#F44336</color>          <!-- Red for SKIP -->
+    <color name="verdict_marginal">#FF9800</color>      <!-- Orange/yellow for MARGINAL -->
+    
+    <!-- Verdict background colors (with transparency) -->
+    <color name="verdict_take_bg">#E8F5E8</color>       <!-- Light green background -->
+    <color name="verdict_skip_bg">#FFEBEE</color>       <!-- Light red background -->
+    <color name="verdict_marginal_bg">#FFF3E0</color>   <!-- Light orange background -->
+    
+    <!-- Material Design 3 colors -->
+    <color name="purple_80">#D0BCFF</color>
+    <color name="purple_grey_80">#CCC2DC</color>
+    <color name="pink_80">#EFB8C8</color>
+
+    <color name="purple_40">#6650a4</color>
+    <color name="purple_grey_40">#625b71</color>
+    <color name="pink_40">#7D5260</color>
+    
+    <!-- Additional colors -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+    
+    <!-- Overlay bubble colors -->
+    <color name="overlay_shadow">#80000000</color>      <!-- Semi-transparent black for shadows -->
+    <color name="overlay_text_primary">#FFFFFF</color>  <!-- White text on colored backgrounds -->
+    <color name="overlay_text_secondary">#E0E0E0</color> <!-- Light gray for secondary text -->
+</resources>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Light theme -->
+    <style name="Base.Theme.SparkCheck" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/verdict_take</item>
+        <item name="colorPrimaryVariant">@color/verdict_take</item>
+        <item name="colorSecondary">@color/verdict_marginal</item>
+        <item name="colorSecondaryVariant">@color/verdict_marginal</item>
+        <item name="colorError">@color/verdict_skip</item>
+        
+        <!-- Status bar -->
+        <item name="android:statusBarColor" tools:targetApi="l">@color/verdict_take</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+    </style>
+
+    <style name="Theme.SparkCheck" parent="Base.Theme.SparkCheck" />
+    
+    <!-- Overlay theme for floating bubble -->
+    <style name="Theme.SparkCheck.Overlay" parent="android:Theme.Translucent.NoTitleBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowNoDisplay">false</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+    
+    <!-- Text styles for overlay -->
+    <style name="OverlayText" parent="android:TextAppearance">
+        <item name="android:textColor">@color/overlay_text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:shadowColor">@color/overlay_shadow</item>
+        <item name="android:shadowDx">1</item>
+        <item name="android:shadowDy">1</item>
+        <item name="android:shadowRadius">2</item>
+    </style>
+    
+    <style name="OverlayText.Large" parent="OverlayText">
+        <item name="android:textSize">18sp</item>
+    </style>
+    
+    <style name="OverlayText.Medium" parent="OverlayText">
+        <item name="android:textSize">14sp</item>
+    </style>
+    
+    <style name="OverlayText.Small" parent="OverlayText">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/overlay_text_secondary</item>
+    </style>
+</resources>

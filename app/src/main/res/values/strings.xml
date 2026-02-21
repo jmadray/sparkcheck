@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SparkCheck</string>
+    <string name="app_description">Automatically evaluate Spark delivery offers</string>
+    
+    <!-- MainActivity -->
+    <string name="main_title">SparkCheck</string>
+    <string name="main_description">Automatically evaluate Spark delivery offers and show you whether to take them or skip them.</string>
+    <string name="status_ready">Ready! SparkCheck is monitoring for offers.</string>
+    <string name="status_setup_required">Setup required. Follow the steps below.</string>
+    <string name="overlay_permission_granted">Overlay Permission: Granted</string>
+    <string name="overlay_permission_required">Overlay Permission: Required</string>
+    <string name="accessibility_service_running">Accessibility Service: Running</string>
+    <string name="accessibility_service_not_running">Accessibility Service: Not Running</string>
+    <string name="setup_complete">All setup complete! Open the Spark app and SparkCheck will automatically analyze offers for you.</string>
+    
+    <!-- Buttons -->
+    <string name="grant_overlay_permission">Grant Overlay Permission</string>
+    <string name="enable_accessibility_service">Enable Accessibility Service</string>
+    <string name="open_settings">Settings</string>
+    <string name="edit_settings">Edit</string>
+    <string name="reset_settings">Reset</string>
+    <string name="back">Back</string>
+    
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_description">Configure your minimum thresholds for accepting delivery offers. SparkCheck will evaluate offers against these criteria.</string>
+    <string name="earning_thresholds">Earning Thresholds</string>
+    <string name="vehicle_information">Vehicle Information</string>
+    <string name="example_calculation">Example Calculation</string>
+    
+    <!-- Form fields -->
+    <string name="min_dollars_per_hour">Minimum $/hour (after gas)</string>
+    <string name="min_dollars_per_mile">Minimum $/mile</string>
+    <string name="vehicle_mpg">Vehicle MPG</string>
+    <string name="gas_price_per_gallon">Gas price per gallon</string>
+    
+    <!-- Help text -->
+    <string name="overlay_permission_help">Allows SparkCheck to show floating verdict bubbles over other apps.</string>
+    <string name="accessibility_service_help">Find \'SparkCheck\' in Accessibility settings and turn it on. This allows the app to read Spark\'s offer screens.</string>
+    <string name="min_dollars_per_hour_help">Trips earning less than this per hour will be marked as SKIP</string>
+    <string name="min_dollars_per_mile_help">Trips paying less per mile will be marked as SKIP</string>
+    <string name="vehicle_mpg_help">Used to calculate gas costs for round trips</string>
+    <string name="gas_price_help">Current gas price in your area</string>
+    
+    <!-- Validation -->
+    <string name="invalid_amount">Enter a valid amount greater than 0</string>
+    <string name="invalid_mpg">Enter a valid MPG greater than 0</string>
+    <string name="invalid_price">Enter a valid price greater than 0</string>
+    <string name="settings_saved">Settings saved automatically</string>
+    <string name="fix_validation_errors">Please fix validation errors above</string>
+    
+    <!-- How it works -->
+    <string name="how_it_works">How It Works</string>
+    <string name="how_it_works_description">1. SparkCheck monitors the Spark app for delivery offers\n2. When an offer appears, it extracts the pay, miles, and time\n3. It calculates your $/hour and $/mile (after gas costs)\n4. A floating bubble shows the verdict:\n   • 🟢 TAKE - Meets your thresholds\n   • 🟡 MAYBE - Borderline, your call\n   • 🔴 SKIP - Below your standards\n5. Tap the bubble to dismiss it</string>
+    
+    <!-- Verdicts -->
+    <string name="verdict_take">TAKE</string>
+    <string name="verdict_skip">SKIP</string>
+    <string name="verdict_marginal">MAYBE</string>
+    
+    <!-- Accessibility service -->
+    <string name="accessibility_service_description">SparkCheck Accessibility Service monitors Spark delivery offers and provides automatic evaluations.</string>
+    
+    <!-- Overlay -->
+    <string name="dollars_per_hour_suffix">/hr</string>
+    <string name="dollars_per_mile_suffix">/mi</string>
+    <string name="net_pay_prefix">Net: </string>
+    <string name="gas_cost_prefix">Gas: </string>
+    
+    <!-- Error messages -->
+    <string name="parsing_error">Could not read offer details from screen</string>
+    <string name="calculation_error">Error calculating trip evaluation</string>
+    <string name="overlay_error">Error displaying evaluation overlay</string>
+</resources>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp"
+    android:background="@drawable/bubble_background"
+    android:elevation="8dp"
+    android:gravity="center">
+
+    <!-- Main verdict text -->
+    <TextView
+        android:id="@+id/verdict_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/OverlayText.Large"
+        android:text="TAKE"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <!-- Dollars per hour -->
+    <TextView
+        android:id="@+id/dollars_per_hour_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/OverlayText.Medium"
+        android:text="$18.50/hr"
+        android:layout_marginTop="4dp" />
+
+    <!-- Dollars per mile -->
+    <TextView
+        android:id="@+id/dollars_per_mile_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/OverlayText.Medium"
+        android:text="$2.50/mi"
+        android:layout_marginTop="2dp" />
+
+    <!-- Details text (net pay, gas cost) -->
+    <TextView
+        android:id="@+id/details_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/OverlayText.Small"
+        android:text="Net: $12.50 | Gas: $2.00"
+        android:layout_marginTop="4dp"
+        android:textSize="10sp" />
+
+    <!-- Tap to dismiss hint -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        style="@style/OverlayText.Small"
+        android:text="Tap to dismiss"
+        android:layout_marginTop="2dp"
+        android:textSize="9sp"
+        android:alpha="0.7" />
+
+</LinearLayout>
