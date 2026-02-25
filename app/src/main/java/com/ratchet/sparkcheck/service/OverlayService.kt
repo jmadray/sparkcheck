@@ -63,6 +63,7 @@ class OverlayService : Service() {
             val reasoning = intent.getStringExtra("reasoning") ?: ""
             val netPay = intent.getDoubleExtra("net_pay", 0.0)
             val gasCost = intent.getDoubleExtra("gas_cost", 0.0)
+            val warnings = intent.getStringArrayListExtra("warnings") ?: arrayListOf()
             
             val verdict = try {
                 TripEvaluator.TripVerdict.valueOf(verdictName)
@@ -71,7 +72,7 @@ class OverlayService : Service() {
                 TripEvaluator.TripVerdict.SKIP
             }
             
-            showOverlay(verdict, dollarsPerHour, dollarsPerMile, netPay, gasCost, reasoning)
+            showOverlay(verdict, dollarsPerHour, dollarsPerMile, netPay, gasCost, reasoning, warnings)
             
         } catch (e: Exception) {
             Log.e(TAG, "Error starting overlay service", e)
@@ -90,7 +91,8 @@ class OverlayService : Service() {
         dollarsPerMile: Double,
         netPay: Double,
         gasCost: Double,
-        reasoning: String
+        reasoning: String,
+        warnings: List<String> = emptyList()
     ) {
         try {
             // Remove existing overlay if present
@@ -101,7 +103,7 @@ class OverlayService : Service() {
             overlayView = inflater.inflate(R.layout.overlay_bubble, null)
             
             // Configure the overlay content
-            setupOverlayContent(overlayView!!, verdict, dollarsPerHour, dollarsPerMile, netPay, gasCost)
+            setupOverlayContent(overlayView!!, verdict, dollarsPerHour, dollarsPerMile, netPay, gasCost, warnings)
             
             // Configure window parameters
             val params = WindowManager.LayoutParams(
@@ -144,7 +146,8 @@ class OverlayService : Service() {
         dollarsPerHour: Double,
         dollarsPerMile: Double,
         netPay: Double,
-        gasCost: Double
+        gasCost: Double,
+        warnings: List<String> = emptyList()
     ) {
         // Set verdict text and colors
         val verdictText = view.findViewById<TextView>(R.id.verdict_text)
@@ -175,8 +178,15 @@ class OverlayService : Service() {
         dollarsPerHourText.text = "${"$%.2f".format(dollarsPerHour)}/hr"
         dollarsPerMileText.text = "${"$%.2f".format(dollarsPerMile)}/mi"
         
-        // Set details (net pay and gas cost)
-        detailsText.text = "Net: ${"$%.2f".format(netPay)} | Gas: ${"$%.2f".format(gasCost)}"
+        // Set details (net pay, gas cost, and any warnings)
+        val detailStr = buildString {
+            append("Net: ${"$%.2f".format(netPay)} | Gas: ${"$%.2f".format(gasCost)}")
+            if (warnings.isNotEmpty()) {
+                append("\n")
+                append(warnings.joinToString(" | "))
+            }
+        }
+        detailsText.text = detailStr
     }
     
     /**

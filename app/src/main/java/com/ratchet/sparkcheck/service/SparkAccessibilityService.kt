@@ -119,6 +119,7 @@ class SparkAccessibilityService : AccessibilityService() {
                 putExtra("reasoning", evaluation.reasoning)
                 putExtra("net_pay", evaluation.netPay)
                 putExtra("gas_cost", evaluation.gasCost)
+                putStringArrayListExtra("warnings", ArrayList(evaluation.warnings))
             }
             
             startService(intent)
